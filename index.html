@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực hành Chủ đề 3: Hoàn thiện bản thân</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Hiệu ứng chuyển tab mượt mà */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-white shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                        Hoạt động trải nghiệm, hướng nghiệp
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        Chủ đề 3: Hoàn thiện bản thân
+                    </h1>
+                    <p class="text-red-100 text-sm sm:text-base mt-1 font-medium">
+                        Nhiệm vụ 1: Xác định mục tiêu phấn đấu và thực hiện những việc làm cụ thể
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/20 text-sm shrink-0">
+                    <div class="font-semibold text-amber-200">Tiến độ thực hành</div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <div class="w-32 bg-black/30 rounded-full h-2.5 overflow-hidden">
+                            <div id="progress-bar" class="bg-amber-300 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="progress-text" class="font-bold">0/4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-2 overflow-x-auto py-3 no-scrollbar" role="tablist">
+                <button onclick="switchTab('tab-duan')" id="btn-tab-duan" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-red-50 text-red-700 border border-red-200 whitespace-nowrap">
+                    <span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-xs">1</span>
+                    Tình huống lập kế hoạch dự án
+                </button>
+                <button onclick="switchTab('tab-ha')" id="btn-tab-ha" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 border border-transparent whitespace-nowrap">
+                    <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs">2</span>
+                    Tình huống 1 (Bạn Hà)
+                </button>
+                <button onclick="switchTab('tab-an')" id="btn-tab-an" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 border border-transparent whitespace-nowrap">
+                    <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs">3</span>
+                    Tình huống 2 (Bạn An)
+                </button>
+                <button onclick="switchTab('tab-banthan')" id="btn-tab-banthan" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 border border-transparent whitespace-nowrap">
+                    <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs">4</span>
+                    Liên hệ bản thân em
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+
+        <!-- Hộp thông báo (Thay thế cho alert) -->
+        <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+            <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+                <span id="toast-icon" class="text-xl">✅</span>
+                <p id="toast-message" class="text-sm font-medium">Thông báo</p>
+            </div>
+        </div>
+
+        <!-- TAB 1: TÌNH HUỐNG LẬP KẾ HOẠCH DỰ ÁN -->
+        <section id="tab-duan" class="tab-content active space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2.5 bg-amber-100 text-amber-700 rounded-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Thực hành lập kế hoạch cho các dự án</h2>
+                        <p class="text-sm text-slate-500">Chọn một tình huống dự án dưới đây và xây dựng kế hoạch hành động cụ thể</p>
+                    </div>
+                </div>
+
+                <!-- Danh sách chọn tình huống dự án -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4" id="project-selector">
+                    <button onclick="selectProject(0)" class="proj-btn text-left p-4 rounded-xl border-2 border-red-500 bg-red-50/70 transition-all">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2 py-0.5 rounded mb-1.5">Dự án 1: Kỹ năng</span>
+                        <h3 class="font-bold text-slate-800 text-sm">Dự án "Tự tin thuyết trình"</h3>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">Cải thiện sự nhút nhát để thuyết trình tốt trong cuộc thi hùng biện của trường sau 1 tháng.</p>
+                    </button>
+                    <button onclick="selectProject(1)" class="proj-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-red-300 bg-white transition-all">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded mb-1.5">Dự án 2: Cộng đồng</span>
+                        <h3 class="font-bold text-slate-800 text-sm">Dự án "Lớp học Xanh"</h3>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">Xây dựng góc cây xanh và phân loại rác tại lớp học nhằm nâng cao ý thức bảo vệ môi trường.</p>
+                    </button>
+                    <button onclick="selectProject(2)" class="proj-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-red-300 bg-white transition-all">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded mb-1.5">Dự án 3: Học tập</span>
+                        <h3 class="font-bold text-slate-800 text-sm">Dự án "Đôi bạn cùng tiến"</h3>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">Lập nhóm ôn tập và hỗ trợ các bạn còn yếu môn Toán/Tiếng Anh trước kì thi học kì.</p>
+                    </button>
+                </div>
+
+                <!-- Nội dung chi tiết tình huống đang chọn -->
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-xl p-5 text-slate-800 leading-relaxed text-sm sm:text-base">
+                    <span id="proj-badge" class="font-bold text-rose-700 block mb-1">Tình huống dự án 1:</span>
+                    <p id="proj-desc">Em được nhóm bầu làm người đại diện thuyết trình cho sản phẩm học tập vào tháng tới, nhưng bản thân em vẫn còn nhút nhát và nói nhỏ trước đám đông. Em hãy lập kế hoạch cho dự án rèn luyện bản thân để hoàn thành xuất sắc nhiệm vụ này.</p>
+                </div>
+            </div>
+
+            <!-- Biểu mẫu lập kế hoạch dự án -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3">Phiếu lập kế hoạch dự án:</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="proj-goal" class="block text-sm font-semibold text-slate-700 mb-1.5">1. Mục tiêu cần đạt được của dự án:</label>
+                        <input type="text" id="proj-goal" placeholder="Ví dụ: Nói to, rõ ràng, tự tin giao tiếp bằng ánh mắt..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="proj-time" class="block text-sm font-semibold text-slate-700 mb-1.5">2. Thời gian & Nguồn lực thực hiện:</label>
+                        <input type="text" id="proj-time" placeholder="Ví dụ: Trong 4 tuần, cùng nhóm bạn và giáo viên chủ nhiệm..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="proj-steps" class="block text-sm font-semibold text-slate-700 mb-1.5">3. Các bước & việc làm cụ thể để triển khai dự án:</label>
+                    <textarea id="proj-steps" rows="4" placeholder="- Bước 1 (Chuẩn bị): ...&#10;- Bước 2 (Thực hiện ở nhà / ở trường): ...&#10;- Bước 3 (Đánh giá & hoàn thiện): ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="checkProjectPlan()" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+                        Hoàn thành kế hoạch & Xem gợi ý
+                    </button>
+                    <button onclick="switchTab('tab-ha')" class="text-slate-600 hover:text-red-600 font-semibold text-sm flex items-center gap-1">
+                        Sang Tình huống 1 &rarr;
+                    </button>
+                </div>
+
+                <!-- Gợi ý lập kế hoạch (Ẩn ban đầu) -->
+                <div id="answer-duan" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-emerald-900 text-sm space-y-2">
+                    <div class="font-bold text-emerald-800 flex items-center gap-2">
+                        <span>💡</span> Gợi ý khung kế hoạch cho tình huống này:
+                    </div>
+                    <div id="proj-hint-content" class="space-y-1.5 leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: TÌNH HUỐNG 1 (BẠN HÀ) -->
+        <section id="tab-ha" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <span class="inline-block bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Tình huống 1</span>
+                <div class="bg-purple-50/70 border-2 border-purple-200 rounded-xl p-5 text-slate-800 leading-relaxed text-base sm:text-lg">
+                    "Hà xác định mục tiêu đạt điểm thi IELTS là 7.5 nên Hà đã đăng kí đi học tại một trung tâm luyện thi tiếng Anh có tiếng trong thành phố. Ở nhà, Hà chủ động lên mạng tìm các tư liệu, trang web để luyện nghe, đọc viết. Hà tham gia CLB Tiếng Anh của trường để nói chuyện bằng tiếng Anh với các bạn và tăng khả năng giao tiếp của mình."
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <h3 class="text-lg font-bold text-slate-800">Phân tích mục tiêu và hành động của Hà:</h3>
+                
+                <div>
+                    <label for="ha-goal" class="block text-sm font-semibold text-slate-700 mb-1.5">1. Mục tiêu phấn đấu của bạn Hà là gì?</label>
+                    <input type="text" id="ha-goal" placeholder="Nhập mục tiêu của Hà..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all text-sm">
+                </div>
+
+                <div>
+                    <label for="ha-actions" class="block text-sm font-semibold text-slate-700 mb-1.5">2. Những việc làm cụ thể Hà đã thực hiện để đạt mục tiêu đó?</label>
+                    <textarea id="ha-actions" rows="3" placeholder="Liệt kê các hành động của Hà (ở trung tâm, ở nhà, ở trường)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all text-sm"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="checkSituations('ha')" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+                        Hoàn thành & Xem gợi ý
+                    </button>
+                    <button onclick="switchTab('tab-an')" class="text-slate-600 hover:text-purple-600 font-semibold text-sm">
+                        Sang Tình huống 2 &rarr;
+                    </button>
+                </div>
+
+                <div id="answer-ha" class="hidden bg-purple-50 border border-purple-200 rounded-xl p-4 text-purple-950 text-sm space-y-2">
+                    <div class="font-bold text-purple-800">💡 Gợi ý phân tích Tình huống 1:</div>
+                    <p><strong>• Mục tiêu:</strong> Đạt điểm thi IELTS 7.5.</p>
+                    <p><strong>• Hành động cụ thể:</strong></p>
+                    <ul class="list-disc list-inside pl-2 space-y-1">
+                        <li>Đăng kí học tại trung tâm luyện thi tiếng Anh uy tín.</li>
+                        <li>Chủ động tìm tư liệu, trang web trên mạng để tự luyện nghe, đọc, viết ở nhà.</li>
+                        <li>Tham gia CLB Tiếng Anh của trường để tăng khả năng giao tiếp.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: TÌNH HUỐNG 2 (BẠN AN) -->
+        <section id="tab-an" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <span class="inline-block bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Tình huống 2</span>
+                <div class="bg-rose-50/70 border-2 border-rose-200 rounded-xl p-5 text-slate-800 leading-relaxed text-base sm:text-lg">
+                    "An xác định mục tiêu đạt HCV bộ môn cờ vua nên bạn đã tham gia vào CLB cờ vua của trường để trau dồi kĩ năng. Ở nhà, bạn luôn tìm những video thi đấu cờ vua trên mạng xã hội và tìm thêm những cách chơi mới để phù hợp với bản thân mình."
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <h3 class="text-lg font-bold text-slate-800">Phân tích mục tiêu và hành động của An:</h3>
+                
+                <div>
+                    <label for="an-goal" class="block text-sm font-semibold text-slate-700 mb-1.5">1. Mục tiêu phấn đấu của bạn An là gì?</label>
+                    <input type="text" id="an-goal" placeholder="Nhập mục tiêu của An..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition-all text-sm">
+                </div>
+
+                <div>
+                    <label for="an-actions" class="block text-sm font-semibold text-slate-700 mb-1.5">2. Những việc làm cụ thể An đã thực hiện để đạt mục tiêu đó?</label>
+                    <textarea id="an-actions" rows="3" placeholder="Liệt kê các hành động của An..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition-all text-sm"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="checkSituations('an')" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+                        Hoàn thành & Xem gợi ý
+                    </button>
+                    <button onclick="switchTab('tab-banthan')" class="text-slate-600 hover:text-rose-600 font-semibold text-sm">
+                        Sang Liên hệ bản thân &rarr;
+                    </button>
+                </div>
+
+                <div id="answer-an" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-4 text-rose-950 text-sm space-y-2">
+                    <div class="font-bold text-rose-800">💡 Gợi ý phân tích Tình huống 2:</div>
+                    <p><strong>• Mục tiêu:</strong> Đạt Huy chương Vàng (HCV) bộ môn cờ vua.</p>
+                    <p><strong>• Hành động cụ thể:</strong></p>
+                    <ul class="list-disc list-inside pl-2 space-y-1">
+                        <li>Tham gia CLB cờ vua của trường để trau dồi kĩ năng.</li>
+                        <li>Xem video thi đấu cờ vua trên mạng xã hội ở nhà.</li>
+                        <li>Tìm tòi, nghiên cứu những cách chơi mới phù hợp với bản thân.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LIÊN HỆ BẢN THÂN -->
+        <section id="tab-banthan" class="tab-content space-y-6">
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 border border-amber-200">
+                <h2 class="text-xl font-bold text-amber-900 mb-2">Thảo luận & Liên hệ bản thân</h2>
+                <p class="text-amber-800 text-sm">
+                    "Hãy chia sẻ một mục tiêu hoàn thiện bản thân của em và những việc làm cụ thể em đã hoặc sẽ thực hiện để đạt được mục tiêu đó."
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Họ và tên học sinh:</label>
+                        <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn Nam" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="student-goal" class="block text-sm font-semibold text-slate-700 mb-1.5">Mục tiêu phấn đấu của em:</label>
+                        <input type="text" id="student-goal" placeholder="Ví dụ: Cải thiện kĩ năng giao tiếp / Đạt điểm cao môn Toán..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="student-plan" class="block text-sm font-semibold text-slate-700 mb-1.5">Những việc làm cụ thể (Ở trường, ở nhà, tham gia CLB...):</label>
+                    <textarea id="student-plan" rows="4" placeholder="- Ở trường em sẽ...&#10;- Ở nhà em chủ động...&#10;- Em tham gia..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm"></textarea>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="generateSummaryCard()" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+                        Tạo Phiếu Mục Tiêu Cá Nhân
+                    </button>
+                </div>
+
+                <!-- Phiếu kết quả hiển thị để học sinh trình bày hoặc copy -->
+                <div id="personal-card-container" class="hidden pt-4 border-t border-slate-100">
+                    <div id="personal-card" class="bg-gradient-to-r from-slate-800 to-slate-900 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Cam kết hoàn thiện bản thân</span>
+                                <h4 id="card-name" class="text-xl font-bold mt-1">Học sinh</h4>
+                            </div>
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-white/10 p-3 rounded-xl">
+                                <span class="text-amber-300 font-semibold block text-xs uppercase mb-1">Mục tiêu của tôi:</span>
+                                <p id="card-goal" class="font-medium text-base"></p>
+                            </div>
+                            <div class="bg-white/10 p-3 rounded-xl">
+                                <span class="text-emerald-300 font-semibold block text-xs uppercase mb-1">Hành động cụ thể:</span>
+                                <p id="card-plan" class="whitespace-pre-line text-slate-200 leading-relaxed"></p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex justify-between items-center text-xs text-slate-400">
+                            <span>"Không ngừng cố gắng, nỗ lực vì bạn chưa biết giới hạn của bản thân mình đến đâu."</span>
+                            <button onclick="copyResult()" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">
+                                Sao chép nội dung
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        Bài thực hành tương tác - Chủ đề 3: Hoàn thiện bản thân
+    </footer>
+
+    <script>
+        // Trạng thái hoàn thành các phần
+        const progressState = {
+            duan: false,
+            ha: false,
+            an: false,
+            banthan: false
+        };
+
+        // Dữ liệu các tình huống dự án
+        const projectSituations = [
+            {
+                badge: 'Tình huống dự án 1: Dự án "Tự tin thuyết trình"',
+                desc: 'Em được nhóm bầu làm người đại diện thuyết trình cho sản phẩm học tập vào tháng tới, nhưng bản thân em vẫn còn nhút nhát và nói nhỏ trước đám đông. Em hãy lập kế hoạch cho dự án rèn luyện bản thân để hoàn thành xuất sắc nhiệm vụ này.',
+                hint: `
+                    <p><strong>• Mục tiêu:</strong> Tự tin trình bày trôi chảy, phát âm rõ ràng, làm chủ sân khấu trước lớp.</p>
+                    <p><strong>• Các bước thực hiện:</strong></p>
+                    <ul class="list-disc list-inside pl-2 space-y-1">
+                        <li><em>Tuần 1:</em> Tham gia CLB thuyết trình của trường, viết dàn ý bài nói ngắn gọn.</li>
+                        <li><em>Tuần 2-3:</em> Tự luyện tập đứng trước gương ở nhà mỗi ngày 15 phút, quay video để tự sửa lỗi.</li>
+                        <li><em>Tuần 4:</em> Thuyết trình thử trước nhóm bạn thân để nhận góp ý và xung phong phát biểu trên lớp.</li>
+                    </ul>
+                `
+            },
+            {
+                badge: 'Tình huống dự án 2: Dự án "Lớp học Xanh"',
+                desc: 'Lớp em muốn cải thiện không gian học tập và giảm thiểu rác thải nhựa. Với vai trò là thành viên ban cán sự lớp, em hãy lập kế hoạch triển khai dự án "Lớp học Xanh" trong vòng 2 tuần.',
+                hint: `
+                    <p><strong>• Mục tiêu:</strong> 100% tổ có góc cây xanh và thùng phân loại rác giấy/nhựa tại lớp học.</p>
+                    <p><strong>• Các bước thực hiện:</strong></p>
+                    <ul class="list-disc list-inside pl-2 space-y-1">
+                        <li><em>Bước 1 (Khởi động):</em> Tuyên truyền trong giờ sinh hoạt lớp, phân công nhiệm vụ cho từng tổ.</li>
+                        <li><em>Bước 2 (Triển khai):</em> Mỗi bạn mang 1 chậu cây nhỏ hoặc tái chế chai nhựa làm chậu trồng cây; đặt 2 thùng rác phân loại ở cuối lớp.</li>
+                        <li><em>Bước 3 (Duy trì):</em> Phân công lịch tưới cây, thu gom rác tái chế vào cuối tuần để gây quỹ lớp.</li>
+                    </ul>
+                `
+            },
+            {
+                badge: 'Tình huống dự án 3: Dự án "Đôi bạn cùng tiến"',
+                desc: 'Kì thi cuối kì sắp tới, một số bạn trong tổ còn gặp khó khăn với môn Toán và Tiếng Anh. Em hãy lập kế hoạch tổ chức dự án học nhóm "Đôi bạn cùng tiến" để giúp cả tổ cùng nâng cao kết quả.',
+                hint: `
+                    <p><strong>• Mục tiêu:</strong> Giúp các thành viên trong tổ nắm vững kiến thức cơ bản và cải thiện điểm số kì thi sắp tới.</p>
+                    <p><strong>• Các bước thực hiện:</strong></p>
+                    <ul class="list-disc list-inside pl-2 space-y-1">
+                        <li><em>Bước 1 (Khảo sát):</em> Tìm hiểu phần kiến thức các bạn còn yếu để ghép cặp hỗ trợ phù hợp.</li>
+                        <li><em>Bước 2 (Thực hiện):</em> Dành 20 phút đầu giờ hoặc giờ ra chơi để giải đáp bài tập; lập nhóm trao đổi bài trực tuyến vào buổi tối.</li>
+                        <li><em>Bước 3 (Kiểm tra):</em> Cùng nhau làm đề thi thử và nhờ giáo viên bộ môn giải đáp các câu hỏi khó.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        let currentProjectIndex = 0;
+
+        // Hàm hiển thị thông báo thay thế alert()
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Cập nhật thanh tiến độ
+        function updateProgress() {
+            const completed = Object.values(progressState).filter(Boolean).length;
+            const total = Object.keys(progressState).length;
+            const percentage = (completed / total) * 100;
+            
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `${completed}/${total}`;
+        }
+
+        // Chuyển đổi giữa các Tab
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-red-50', 'text-red-700', 'border-red-200');
+                btn.classList.add('text-slate-600', 'border-transparent');
+                const badge = btn.querySelector('span');
+                badge.classList.remove('bg-red-600', 'text-white');
+                badge.classList.add('bg-slate-200', 'text-slate-700');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.add('active', 'bg-red-50', 'text-red-700', 'border-red-200');
+            activeBtn.classList.remove('text-slate-600', 'border-transparent');
+            const activeBadge = activeBtn.querySelector('span');
+            activeBadge.classList.remove('bg-slate-200', 'text-slate-700');
+            activeBadge.classList.add('bg-red-600', 'text-white');
+        }
+
+        // Chọn tình huống dự án ở Tab 1
+        function selectProject(index) {
+            currentProjectIndex = index;
+            const buttons = document.querySelectorAll('#project-selector .proj-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-red-500', 'bg-red-50/70');
+                } else {
+                    btn.classList.remove('border-red-500', 'bg-red-50/70');
+                    btn.classList.add('border-slate-200', 'bg-white');
+                }
+            });
+
+            const selected = projectSituations[index];
+            document.getElementById('proj-badge').textContent = selected.badge;
+            document.getElementById('proj-desc').textContent = selected.desc;
+            document.getElementById('proj-hint-content').innerHTML = selected.hint;
+            
+            // Ẩn gợi ý cũ nếu đang mở để học sinh tự làm cho tình huống mới
+            document.getElementById('answer-duan').classList.add('hidden');
+        }
+
+        // Kiểm tra kế hoạch dự án ở Tab 1
+        function checkProjectPlan() {
+            const goal = document.getElementById('proj-goal').value.trim();
+            const time = document.getElementById('proj-time').value.trim();
+            const steps = document.getElementById('proj-steps').value.trim();
+
+            if (!goal || !time || !steps) {
+                showToast('Em hãy điền đầy đủ Mục tiêu, Thời gian/Nguồn lực và Các bước thực hiện nhé!', '⚠️');
+                return;
+            }
+
+            document.getElementById('proj-hint-content').innerHTML = projectSituations[currentProjectIndex].hint;
+            document.getElementById('answer-duan').classList.remove('hidden');
+            progressState.duan = true;
+            updateProgress();
+            showToast('Tuyệt vời! Em đã hoàn thành bản kế hoạch dự án.', '🎉');
+        }
+
+        // Kiểm tra bài tập Tình huống 1 & 2
+        function checkSituations(person) {
+            const goalInput = document.getElementById(`${person}-goal`).value.trim();
+            const actionsInput = document.getElementById(`${person}-actions`).value.trim();
+
+            if (!goalInput || !actionsInput) {
+                showToast('Em hãy điền đầy đủ cả mục tiêu và hành động trước khi xem gợi ý nhé!', '⚠️');
+                return;
+            }
+
+            document.getElementById(`answer-${person}`).classList.remove('hidden');
+            progressState[person] = true;
+            updateProgress();
+            showToast('Tuyệt vời! Em đã hoàn thành phân tích tình huống.', '🎉');
+        }
+
+        // Tạo phiếu mục tiêu cá nhân (Tab 4)
+        function generateSummaryCard() {
+            const name = document.getElementById('student-name').value.trim() || 'Học sinh';
+            const goal = document.getElementById('student-goal').value.trim();
+            const plan = document.getElementById('student-plan').value.trim();
+
+            if (!goal || !plan) {
+                showToast('Em hãy nhập mục tiêu và kế hoạch hành động của mình nhé!', '⚠️');
+                return;
+            }
+
+            document.getElementById('card-name').textContent = name;
+            document.getElementById('card-goal').textContent = goal;
+            document.getElementById('card-plan').textContent = plan;
+            document.getElementById('personal-card-container').classList.remove('hidden');
+
+            progressState.banthan = true;
+            updateProgress();
+            showToast('Đã tạo Phiếu Mục Tiêu Cá Nhân thành công!', '🌟');
+        }
+
+        // Sao chép kết quả (Sử dụng document.execCommand để tương thích tốt trong iframe)
+        function copyResult() {
+            const name = document.getElementById('card-name').textContent;
+            const goal = document.getElementById('card-goal').textContent;
+            const plan = document.getElementById('card-plan').textContent;
+            
+            const textToCopy = `PHIẾU MỤC TIÊU HOÀN THIỆN BẢN THÂN\n- Học sinh: ${name}\n- Mục tiêu: ${goal}\n- Việc làm cụ thể:\n${plan}`;
+            
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép nội dung vào bộ nhớ tạm!', '📋');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, em hãy bôi đen để copy nhé.', '⚠️');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+    </script>
+</body>
+</html>
